@@ -1,0 +1,35 @@
+1远程网站上真的创建一个仓库
+
+2在本地项目git init 然后配置身份
+git config --global user.name "你的GitHub用户名"
+git config --global user.email "你的GitHub邮箱"
+git config --global --list
+
+3将本地仓库连接远程仓库
+----------3-1 生成秘钥
+ssh-keygen -t ed25519 -C "1989947516@qq.com"
+
+----------3-2 本地配置秘钥
+Get-Service ssh-agent
+Set-Service -Name ssh-agent -StartupType Automatic
+Start-Service ssh-agent
+ssh-add "$env:USERPROFILE\.ssh\id_ed25519"
+
+----------3-3 远程配置公钥
+
+----------3-4 本地验证连接
+ssh -T git@github.com
+
+----------3-5 本地和远程互联
+git remote add origin git@github.com:tyxYYYYY/test.git
+git remote -v
+
+----------3-6 建立同步
+git fetch origin
+
+----------3-6 常规提交
+git add .
+git commit -m "update"
+git push
+git branch -M main (改名方便直接推远程的main)
+git push -u origin main (和远程的main建立联系并且推送 后续直接git push 就可以了)
