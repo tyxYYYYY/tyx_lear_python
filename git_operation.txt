@@ -33,3 +33,15 @@ git commit -m "update"
 git push
 git branch -M main (改名方便直接推远程的main)
 git push -u origin main (和远程的main建立联系并且推送 后续直接git push 就可以了)
+
+
+amend 的使用场景:
+commit 后发现提交说明写错了->适合
+commit 后发现漏加了一个文件->适合
+commit 后发现刚才的代码有小问题->适合
+已经 push 到 GitHub 的提交(已经合并到主分支)->谨慎 (如果是常规的push到只有自己用的远程分支 其实影响不大)
+别人已经基于这个提交继续开发(说明已经合并到主分支了)->不建议
+
+常规的commit 是增加历史. a+b+c+d
+而amend 是改历史. a+b+c+D
+如果别人已经把你的d当做历史了 会有点难搞
